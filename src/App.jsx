@@ -4,6 +4,7 @@ import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
 import SkillMarquee from './components/SkillMarquee';
 import StackSection from './components/StackSection';
+import RhythmSection from './components/RhythmSection';
 
 export default function App() {
   const [toast, setToast] = useState('');
@@ -36,6 +37,7 @@ export default function App() {
         <WorkSection />
         <SkillMarquee />
         <StackSection />
+        <RhythmSection />
       </main>
     </div>
   );
