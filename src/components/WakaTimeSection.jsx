@@ -5,28 +5,20 @@ const ACTIVITY_URL =
   'https://wakatime.com/share/@df70ebb1-e958-4363-99bb-54139c0f8735/86cd6cf5-81e7-4cd1-ac85-7eb1b8e178fd.json';
 const LANGUAGES_URL =
   'https://wakatime.com/share/@df70ebb1-e958-4363-99bb-54139c0f8735/93319f5c-5058-4345-aa31-e3fde6afbea3.json';
-const OS_URL =
-  'https://wakatime.com/share/@df70ebb1-e958-4363-99bb-54139c0f8735/feeb4fb3-51ef-4565-b9c5-e6f00f63283b.json';
 
-const IGNORED_LANGS = new Set(['Other', 'JSON', 'Git Config', 'Text', 'YAML', 'TSConfig']);
+const IGNORED_LANGS = new Set(['Other', 'Markdown', 'JSON', 'Git Config', 'Text', 'YAML', 'TSConfig']);
 const BAR_COLORS = ['bg-amber-300', 'bg-emerald-300', 'bg-sky-300', 'bg-lime-300', 'bg-teal-300'];
 
 const FALLBACK_STATS = {
   total: '145 hrs 36 mins',
-  dailyAvg: '1 hr 12 mins',
   bestDay: '6 hrs 43 mins',
   bestDate: '2026-10-03',
   activeDays: '121 active days',
   languages: [
     { name: 'TypeScript', percent: 31.28 },
-    { name: 'Markdown', percent: 29.93 },
     { name: 'JavaScript', percent: 21.37 },
     { name: 'C++', percent: 10.55 },
     { name: 'Bash', percent: 1.39 },
-  ],
-  osList: [
-    { name: 'Windows', percent: 99.74 },
-    { name: 'Linux', percent: 0.26 },
   ],
 };
 
@@ -39,17 +31,15 @@ export default function WakaTimeSection() {
 
     async function fetchWakaTime() {
       try {
-        const [actRes, langRes, osRes] = await Promise.all([
+        const [actRes, langRes] = await Promise.all([
           fetch(ACTIVITY_URL),
           fetch(LANGUAGES_URL),
-          fetch(OS_URL),
         ]);
-        if (!actRes.ok || !langRes.ok || !osRes.ok) return;
+        if (!actRes.ok || !langRes.ok) return;
 
-        const [actJson, langJson, osJson] = await Promise.all([
+        const [actJson, langJson] = await Promise.all([
           actRes.json(),
           langRes.json(),
-          osRes.json(),
         ]);
         if (!active) return;
 
@@ -58,17 +48,14 @@ export default function WakaTimeSection() {
         const days = actJson?.data?.days_minus_holidays;
         const topLangs = (langJson?.data || [])
           .filter((l) => !IGNORED_LANGS.has(l.name) && l.percent >= 0.5)
-          .slice(0, 5);
-        const topOs = (osJson?.data || []).slice(0, 2);
+          .slice(0, 4);
 
         setStats({
           total: gt?.human_readable_total || FALLBACK_STATS.total,
-          dailyAvg: gt?.human_readable_daily_average || FALLBACK_STATS.dailyAvg,
           bestDay: best?.text || FALLBACK_STATS.bestDay,
           bestDate: best?.date || FALLBACK_STATS.bestDate,
           activeDays: days ? `${days} active days` : FALLBACK_STATS.activeDays,
           languages: topLangs.length ? topLangs : FALLBACK_STATS.languages,
-          osList: topOs.length ? topOs : FALLBACK_STATS.osList,
         });
         setIsLive(true);
       } catch {
@@ -82,8 +69,10 @@ export default function WakaTimeSection() {
     };
   }, []);
 
+  const topLang = stats.languages[0] || { name: 'TypeScript', percent: 31.3 };
+
   return (
-    <section id="activity" className="space-y-8">
+    <section id="activity" className="min-h-[calc(100vh-8rem)] flex flex-col justify-center space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 brutal-card rounded-2xl overflow-hidden shrink-0">
@@ -114,9 +103,11 @@ export default function WakaTimeSection() {
           </div>
 
           <div className="p-4 rounded-xl bg-emerald-300/90 text-slate-950 border-2 border-slate-900">
-            <div className="font-mono text-[11px] font-bold uppercase opacity-80">Daily Average</div>
-            <div className="font-display font-bold text-2xl sm:text-3xl mt-1">{stats.dailyAvg}</div>
-            <div className="font-mono text-[11px] mt-1 font-semibold">Consistent IDE Flow</div>
+            <div className="font-mono text-[11px] font-bold uppercase opacity-80">Top Language</div>
+            <div className="font-display font-bold text-2xl sm:text-3xl mt-1">{topLang.name}</div>
+            <div className="font-mono text-[11px] mt-1 font-semibold">
+              {Number(topLang.percent).toFixed(1)}% of tracked code
+            </div>
           </div>
 
           <div className="p-4 rounded-xl bg-sky-300/90 text-slate-950 border-2 border-slate-900">
@@ -133,7 +124,7 @@ export default function WakaTimeSection() {
                 Core Languages
               </span>
               <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
-                94.5% of total time
+                Top {stats.languages.length} languages shown
               </span>
             </div>
 
@@ -159,7 +150,7 @@ export default function WakaTimeSection() {
             <div className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-xs font-bold uppercase tracking-wider">
-                  Operating Systems
+                  Editor &amp; Environment
                 </span>
                 <span className="font-mono text-[11px] text-slate-600 dark:text-slate-400">
                   Live telemetry
@@ -167,26 +158,37 @@ export default function WakaTimeSection() {
               </div>
 
               <div className="space-y-3">
-                {stats.osList.map((os, idx) => (
-                  <div key={os.name} className="space-y-1">
-                    <div className="flex items-center justify-between font-mono text-xs font-bold">
-                      <span>{os.name}</span>
-                      <span>{Number(os.percent).toFixed(2)}%</span>
-                    </div>
-                    <div className="h-3.5 rounded-full bg-[#E2DDD0] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 overflow-hidden">
-                      <div
-                        className={`h-full ${idx === 0 ? 'bg-sky-300' : 'bg-emerald-300'} border-r-2 border-slate-900 transition-all duration-700`}
-                        style={{ width: `${Math.min(100, Math.max(3, Number(os.percent)))}%` }}
-                      />
-                    </div>
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between font-mono text-xs font-bold">
+                    <span>VS Code</span>
+                    <span>100.0%</span>
                   </div>
-                ))}
+                  <div className="h-3.5 rounded-full bg-[#E2DDD0] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 overflow-hidden">
+                    <div
+                      className="h-full bg-sky-300 border-r-2 border-slate-900 transition-all duration-700"
+                      style={{ width: '100%' }}
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1">
+                  <div className="flex items-center justify-between font-mono text-xs font-bold">
+                    <span>Git &amp; Terminal CLI</span>
+                    <span>Daily</span>
+                  </div>
+                  <div className="h-3.5 rounded-full bg-[#E2DDD0] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 overflow-hidden">
+                    <div
+                      className="h-full bg-emerald-300 border-r-2 border-slate-900 transition-all duration-700"
+                      style={{ width: '88%' }}
+                    />
+                  </div>
+                </div>
               </div>
             </div>
 
             <div className="p-3.5 rounded-xl bg-[#E2DDD0] dark:bg-slate-800/90 border-2 border-slate-900/20 dark:border-white/15 flex items-center justify-between font-mono text-xs font-bold">
               <span>Primary Workflow</span>
-              <span className="text-emerald-700 dark:text-emerald-300">VS Code · Linux &amp; Git</span>
+              <span className="text-emerald-700 dark:text-emerald-300">VS Code · Git &amp; GitHub</span>
             </div>
           </div>
         </div>
