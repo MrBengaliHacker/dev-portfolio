@@ -1,10 +1,13 @@
-import { Terminal, ArrowDownRight, Send } from 'lucide-react';
+import { useState } from 'react';
+import { Terminal, ArrowDownRight, Send, FileText } from 'lucide-react';
 import ThreeBadge from './ThreeBadge';
 import GitHubIcon from './GitHubIcon';
 
 const QUICK_PILLS = ['TypeScript', 'Node.js', 'PostgreSQL', 'React', 'C++17', 'Linux'];
 
 export default function Hero() {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <section id="hero" className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div className="lg:col-span-7 space-y-6">
@@ -22,7 +25,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl leading-relaxed">
-          Hi, I’m <strong className="font-bold text-slate-950 dark:text-white">Ritam Mondal</strong> — a 3rd-year Computer Science undergrad crafting production REST architectures, TypeScript &amp; PostgreSQL platforms, and algorithmic C++ tooling on Linux.
+          Hi, I’m <strong className="font-bold text-slate-950 dark:text-white">Ritam Mondal</strong> — a 3rd-year Computer Science student building full-stack web applications, REST APIs, and open-source contributions with <strong className="font-semibold text-slate-900 dark:text-slate-100">Node.js, TypeScript, React, and PostgreSQL</strong>.
         </p>
 
         <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -47,9 +50,22 @@ export default function Hero() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="GitHub Profile"
+            title="GitHub (@MrBengaliHacker)"
             className="brutal-btn p-3 rounded-xl bg-sky-300 text-slate-950 inline-flex items-center justify-center"
           >
             <GitHubIcon className="w-4 h-4" />
+          </a>
+
+          <a
+            href="/Ritam_Mondal_Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Open Resume PDF"
+            title="View 1-Page Resume (PDF)"
+            className="brutal-btn px-3.5 py-3 rounded-xl bg-emerald-300 text-slate-950 font-mono font-bold text-xs inline-flex items-center gap-1.5"
+          >
+            <FileText className="w-4 h-4" />
+            <span>Resume</span>
           </a>
         </div>
       </div>
@@ -62,7 +78,16 @@ export default function Hero() {
 
           <div className="flex items-center gap-3.5 pb-4 border-b-2 border-slate-900/10 dark:border-white/10">
             <div className="w-14 h-14 rounded-xl bg-[#E2DDD0] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 overflow-hidden shrink-0">
-              <ThreeBadge shape="icosahedron" color={0x34d399} title="Drag to spin 3D Icosahedron" />
+              {!imgError ? (
+                <img
+                  src="/avatar.jpg"
+                  alt="Ritam Mondal"
+                  onError={() => setImgError(true)}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <ThreeBadge shape="icosahedron" color={0x34d399} title="Drag to spin 3D Icosahedron" />
+              )}
             </div>
             <div>
               <h2 className="font-display font-extrabold text-lg leading-tight">Ritam Mondal</h2>
@@ -80,8 +105,8 @@ export default function Hero() {
               <div className="font-mono text-[10px] font-bold mt-1">C++ DSA</div>
             </div>
             <div className="p-2.5 rounded-xl bg-sky-300 text-slate-950 border-2 border-slate-900 text-center">
-              <div className="font-display font-bold text-xl leading-none">'27</div>
-              <div className="font-mono text-[10px] font-bold mt-1">GSoC Goal</div>
+              <div className="font-display font-bold text-xl leading-none">3+</div>
+              <div className="font-mono text-[10px] font-bold mt-1">Deployed Apps</div>
             </div>
           </div>
 

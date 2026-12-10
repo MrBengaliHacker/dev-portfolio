@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { Moon, Sun, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { id: 'work', href: '#work', label: 'Work' },
+  { id: 'hero', href: '#hero', label: 'Home' },
+  { id: 'work', href: '#work', label: 'Projects' },
   { id: 'stack', href: '#stack', label: 'Stack' },
   { id: 'rhythm', href: '#rhythm', label: 'Open Source' },
   { id: 'activity', href: '#activity', label: 'Activity' },
@@ -12,7 +13,7 @@ const NAV_LINKS = [
 export default function Navbar({ onNotify }) {
   const [dark, setDark] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [activeId, setActiveId] = useState('');
+  const [activeId, setActiveId] = useState('hero');
 
   useEffect(() => {
     const sections = NAV_LINKS.map((l) => document.getElementById(l.id)).filter(Boolean);
