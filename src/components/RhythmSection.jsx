@@ -3,11 +3,11 @@ import ThreeBadge from './ThreeBadge';
 
 const CARDS = [
   {
-    badge: 'Open Source',
+    badge: 'Merged PR',
     badgeBg: 'bg-emerald-300',
     Icon: GitPullRequest,
     title: 'quickdrawjs/quickdraw',
-    desc: 'Authored and merged core feature PR #6 (feat(core): add built-in cloud shape), extending the library’s built-in shape primitives with clean unit-tested code.',
+    desc: 'Authored and merged PR #6 (feat(core): add built-in cloud shape), implementing Bézier cloud geometry, hit-testing, and toolbar integration.',
     leftMeta: 'PR #6 Merged',
     rightMeta: 'View PR ↗',
     rightHref: 'https://github.com/quickdrawjs/quickdraw/pull/6',
@@ -21,7 +21,7 @@ const CARDS = [
     desc: 'Earned both the 100-Day and 50-Day consistency badges with 90+ documented C++17 solutions across Arrays, Strings, Linked Lists, and Binary Search.',
     leftMeta: 'C++17 & STL',
     rightMeta: '90+ Solutions ↗',
-    rightHref: 'https://github.com/MrBengaliHacker',
+    rightHref: 'https://github.com/MrBengaliHacker/LeetCodeVault',
     rightColor: 'text-amber-700 dark:text-amber-300',
   },
   {
@@ -29,16 +29,16 @@ const CARDS = [
     badgeBg: 'bg-sky-300',
     Icon: Cpu,
     title: 'B.Tech in CSE (2024–2028)',
-    desc: '3rd-year Computer Science undergrad at Techno Bengal Institute of Technology building strong foundations in Linux systems (C), SQL databases, and REST APIs.',
+    desc: '3rd-year Computer Science undergrad at Techno Bengal Institute of Technology studying Operating Systems, Compiler Design, DBMS, and Data Structures & Algorithms.',
     leftMeta: 'Kolkata, IN',
-    rightMeta: 'Linux & SQL',
+    rightMeta: 'CSE · 5th Sem',
     rightColor: 'text-sky-700 dark:text-sky-300',
   },
 ];
 
 export default function RhythmSection() {
   return (
-    <section id="rhythm" className="space-y-8">
+    <section id="rhythm" className="min-h-[calc(100vh-8rem)] flex flex-col justify-center space-y-8">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-4">
           <div className="w-14 h-14 brutal-card rounded-2xl overflow-hidden shrink-0">
@@ -54,7 +54,7 @@ export default function RhythmSection() {
           </div>
         </div>
         <span className="px-3 py-1 rounded-full bg-emerald-300 text-slate-950 brutal-pill font-mono text-xs font-bold">
-          Targeting GSoC 2027
+          Active Contributor
         </span>
       </div>
 
@@ -76,7 +76,7 @@ export default function RhythmSection() {
               <h3 className="font-display font-bold text-xl">{title}</h3>
               <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{desc}</p>
             </div>
-            <div className="pt-2 border-t-2 border-slate-900/10 dark:border-white/10 flex items-center justify-between font-mono text-xs font-bold">
+            <div className="pt-2.5 border-t-2 border-slate-900/10 dark:border-white/10 flex items-center justify-between font-mono text-xs font-bold">
               <span>{leftMeta}</span>
               {rightHref ? (
                 <a

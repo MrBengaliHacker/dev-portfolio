@@ -18,7 +18,7 @@ export default function ProjectModal({ project, onClose }) {
       onClick={(e) => e.target === e.currentTarget && onClose()}
       className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs p-4 flex items-center justify-center"
     >
-      <div className="brutal-card rounded-2xl max-w-xl w-full p-6 sm:p-7 space-y-5 relative">
+      <div className="brutal-card rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 space-y-5 relative">
         <div className="flex items-start justify-between gap-4">
           <div>
             <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border border-slate-900 font-mono text-xs font-bold">

@@ -3,7 +3,7 @@ export const PROJECTS = [
     id: 'akshar',
     badge: '01 · MERN Platform',
     badgeBg: 'bg-amber-300',
-    metric: '104 Commits',
+    metric: 'Full-Stack',
     flow: ['React Client', 'JWT + RBAC', 'MongoDB'],
     flowAccent: 'bg-amber-300',
     title: 'Akshar',
@@ -14,13 +14,17 @@ export const PROJECTS = [
     waveBack: '#34D399',
     waveFront: '#FBBF24',
     tag: '01 · Full-Stack MERN Publishing',
-    desc: 'Production blogging and editorial publishing platform engineered across 100+ commits and deployed on Vercel & Render.',
+    problem:
+      'Multi-user publishing apps need secure session persistence and strict author/admin permissions without exposing long-lived tokens to XSS.',
+    decision:
+      'Paired 15-minute access tokens with HTTP-only refresh-token rotation, MongoDB TTL session cleanup, DOMPurify sanitization, and interactive Swagger UI docs.',
     bullets: [
-      'Implemented dual-token JWT authentication with automatic refresh-token rotation and HTTP-only cookies.',
-      'Built granular Role-Based Access Control (RBAC) separating Reader, Author, and Admin workflows.',
-      'Structured Mongoose schemas with indexed slug lookups and paginated feed queries.',
+      'Problem: Multi-user blogging platforms need secure session persistence and role isolation without exposing tokens in localStorage.',
+      'Key Engineering Decision: Implemented 15-minute JWT access tokens with HTTP-only refresh-token rotation, MongoDB TTL cleanup, and DOMPurify input sanitization.',
+      'Production Extras: Integrated Google Gemini draft summarization with daily usage quotas and interactive Swagger API documentation.',
     ],
-    url: 'https://github.com/MrBengaliHacker',
+    liveUrl: 'https://akshar-blog-platform.vercel.app',
+    url: 'https://github.com/MrBengaliHacker/akshar-blog-platform',
   },
   {
     id: 'subcore',
@@ -31,19 +35,23 @@ export const PROJECTS = [
     flowAccent: 'bg-sky-300',
     title: 'SubCore',
     summary:
-      'Subscription-tracking REST API with deterministic billing-cycle calculation, idempotent renewal alerts, and PostgreSQL indexing.',
+      'Subscription-tracking REST API with deterministic billing-cycle calculation, automated renewal reminders, and PostgreSQL indexing.',
     stack: ['Node.js', 'PostgreSQL', 'Supabase', 'REST API'],
     waveBg: '#BAE6FD',
     waveBack: '#38BDF8',
     waveFront: '#34D399',
     tag: '02 · Subscription REST API',
-    desc: 'Backend REST engine built with Node.js, Express, and PostgreSQL (Supabase) to track recurring subscriptions and prevent missed renewals.',
+    problem:
+      'Recurring digital subscriptions silently auto-renew when billing dates drift across uneven month lengths and manual tracking fails.',
+    decision:
+      'Modeled normalized PostgreSQL tables on Supabase with strict foreign-key constraints and event-driven Upstash Workflow + Nodemailer alert pipelines.',
     bullets: [
-      'Engineered deterministic billing-cycle date calculation handling variable month lengths and leap years.',
-      'Built automated reminder pipelines dispatching timely transactional email notifications prior to renewal.',
-      'Designed normalized PostgreSQL tables with row-level security and clean REST error contracts.',
+      'Problem: Recurring subscriptions silently auto-renew when billing cycles drift across variable month lengths and leap years.',
+      'Key Engineering Decision: Designed normalized PostgreSQL schemas on Supabase with strict foreign keys, Arcjet rate-limiting, and Upstash Workflow + Nodemailer alerts.',
+      'Security & Auth: Protected multi-tenant billing endpoints with dual-token JWT authentication and centralized error handling.',
     ],
-    url: 'https://github.com/MrBengaliHacker',
+    codeLabel: 'API Docs ↗',
+    url: 'https://github.com/MrBengaliHacker/subscription-tracker',
   },
   {
     id: 'resumelens',
@@ -60,13 +68,17 @@ export const PROJECTS = [
     waveBack: '#34D399',
     waveFront: '#FDE047',
     tag: '03 · Serverless AI Diagnostics',
-    desc: 'Client-side AI resume evaluation app leveraging Puter.js for serverless LLM inference without backend API key exposure.',
+    problem:
+      'Job seekers need instant ATS feedback without uploading sensitive resumes to third-party servers or exposing LLM API keys on the client.',
+    decision:
+      'Combined client-side PDF.js canvas rendering with Puter.js serverless Claude Sonnet inference and Zustand 5 failure-recovery state.',
     bullets: [
-      'Extracts structured resume sections directly in the browser for instant ATS compatibility scoring.',
-      'Generates role-specific keyword gap analyses and quantified bullet-point improvements.',
-      'Zero-latency static architecture with clean responsive typography.',
+      'Problem: Applicants want instant ATS resume scoring without uploading private PDFs to a backend or exposing API keys.',
+      'Key Engineering Decision: Built an in-browser PDF.js parser paired with Puter.js serverless Claude Sonnet prompts and Zustand 5 state persistence.',
+      'Actionable Output: Generates structured ATS match scores, keyword gap diagnostics, and tailored bullet-point rewrites.',
     ],
-    url: 'https://github.com/MrBengaliHacker',
+    liveUrl: 'https://resumelens-tau.vercel.app',
+    url: 'https://github.com/MrBengaliHacker/resumelens',
   },
   {
     id: 'leetcodevault',
@@ -77,18 +89,21 @@ export const PROJECTS = [
     flowAccent: 'bg-lime-300',
     title: 'LeetCodeVault',
     summary:
-      'Structured C++17 Data Structures & Algorithms archive indexed by reusable algorithmic patterns with complexity proofs.',
+      'Structured C++17 Data Structures & Algorithms archive indexed by reusable algorithmic patterns with complexity notes.',
     stack: ['C++17', 'STL', 'Binary Search'],
     waveBg: '#D9F99D',
     waveBack: '#A3E635',
     waveFront: '#38BDF8',
     tag: '04 · C++17 Algorithms Archive',
-    desc: 'Open repository of 90+ documented C++17 solutions organized by algorithmic patterns rather than arbitrary problem numbers.',
+    problem:
+      'Solving random LeetCode problems without pattern grouping makes interview recall slow under time pressure.',
+    decision:
+      'Organized 90+ C++17 solutions around a central PATTERNS.md index with explicit time/space complexity and edge-case notes in every file.',
     bullets: [
-      'Indexed by PATTERNS.md covering Sliding Window, Two Pointers, Binary Search on Answer, and Linked Lists.',
-      'Includes explicit time & space complexity annotations and edge-case notes in every source file.',
-      'Backed by a 100+ day problem-solving streak on LeetCode.',
+      'Problem: Practicing isolated DSA problems without pattern classification hurts recall during timed coding interviews.',
+      'Key Engineering Decision: Indexed 90+ C++17 solutions by reusable patterns (Sliding Window, Two Pointers, Binary Search, Linked Lists) in PATTERNS.md.',
+      'Consistency: Backed by both the LeetCode 100-Day and 50-Day consistency badges.',
     ],
-    url: 'https://github.com/MrBengaliHacker',
+    url: 'https://github.com/MrBengaliHacker/LeetCodeVault',
   },
 ];
