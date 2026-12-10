@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import Navbar from './components/Navbar';
+import Hero from './components/Hero';
 
 export default function App() {
   const [toast, setToast] = useState('');
@@ -11,7 +12,6 @@ export default function App() {
 
   return (
     <div className="min-h-screen relative">
-      {/* Flowing Wave Backdrop */}
       <div className="fixed inset-0 -z-10 pointer-events-none overflow-hidden" aria-hidden="true">
         <svg viewBox="0 0 1440 900" preserveAspectRatio="none" className="w-full h-full opacity-55 dark:opacity-20">
           <path d="M-100,260 C320,140 620,420 1540,210 L1540,900 L-100,900 Z" fill="#D8E3DC" />
@@ -29,6 +29,7 @@ export default function App() {
       <Navbar onNotify={triggerToast} />
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 space-y-24">
+        <Hero />
       </main>
     </div>
   );
