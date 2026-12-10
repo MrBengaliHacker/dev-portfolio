@@ -2,6 +2,8 @@ import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
+import SkillMarquee from './components/SkillMarquee';
+import StackSection from './components/StackSection';
 
 export default function App() {
   const [toast, setToast] = useState('');
@@ -31,7 +33,9 @@ export default function App() {
 
       <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 space-y-24">
         <Hero />
-        <WorkSefeat: ction />
+        <WorkSection />
+        <SkillMarquee />
+        <StackSection />
       </main>
     </div>
   );
