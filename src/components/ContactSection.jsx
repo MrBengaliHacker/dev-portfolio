@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Copy, Github, Mail, Send } from 'lucide-react';
+import { Copy, Mail, Send } from 'lucide-react';
 import ThreeBadge from './ThreeBadge';
+import GitHubIcon from './GitHubIcon';
 
 const EMAIL = 'ritammondal700144@gmail.com';
 
@@ -75,7 +76,7 @@ export default function ContactSection({ onNotify }) {
             rel="noopener noreferrer"
             className="brutal-btn px-4 py-2 rounded-xl bg-[#F3EFE4] dark:bg-slate-800 font-mono text-xs font-bold inline-flex items-center gap-2"
           >
-            <Github className="w-3.5 h-3.5" />
+            <GitHubIcon className="w-3.5 h-3.5" />
             <span>github.com/MrBengaliHacker</span>
           </a>
         </div>
