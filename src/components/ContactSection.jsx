@@ -1,0 +1,125 @@
+import { useState } from 'react';
+import { Copy, Github, Mail, Send } from 'lucide-react';
+import ThreeBadge from './ThreeBadge';
+
+const EMAIL = 'ritammondal700144@gmail.com';
+
+export default function ContactSection({ onNotify }) {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL);
+      onNotify?.('Copied ritammondal700144@gmail.com!');
+    } catch {
+      onNotify?.(EMAIL);
+    }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name.trim() || 'Recruiter'}`);
+    const body = encodeURIComponent(`From: ${name.trim()} (${email.trim()})\n\n${message.trim()}`);
+    window.open(`mailto:${EMAIL}?subject=${subject}&body=${body}`, '_blank');
+    onNotify?.(`Opening mail client for ${EMAIL}`);
+    setName('');
+    setEmail('');
+    setMessage('');
+  };
+
+  return (
+    <section
+      id="contact"
+      className="brutal-card rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start"
+    >
+      <div className="lg:col-span-5 space-y-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-12 h-12 brutal-card rounded-2xl overflow-hidden shrink-0">
+            <ThreeBadge shape="torus" color={0xfacc15} title="Drag to spin 3D Torus" />
+          </div>
+          <span className="inline-block px-2.5 py-0.5 rounded-md bg-amber-300 text-slate-950 border border-slate-900 font-mono text-xs font-bold">
+            05 // Say Hi
+          </span>
+        </div>
+
+        <h2 className="font-display font-bold text-3xl sm:text-4xl tracking-tight">
+          Drop me a line.
+        </h2>
+        <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+          Seeking paid, remote Backend or Full-Stack engineering internships. Reach out directly or send a quick note below.
+        </p>
+
+        <div className="flex flex-wrap gap-2.5 pt-2">
+          <button
+            type="button"
+            onClick={handleCopyEmail}
+            className="brutal-btn px-4 py-2 rounded-xl bg-amber-300 text-slate-950 font-mono text-xs font-bold inline-flex items-center gap-2"
+          >
+            <Copy className="w-3.5 h-3.5" />
+            <span>Copy Email</span>
+          </button>
+
+          <a
+            href={`mailto:${EMAIL}`}
+            className="brutal-btn px-4 py-2 rounded-xl bg-sky-300 text-slate-950 font-mono text-xs font-bold inline-flex items-center gap-2"
+          >
+            <Mail className="w-3.5 h-3.5" />
+            <span>{EMAIL}</span>
+          </a>
+
+          <a
+            href="https://github.com/MrBengaliHacker"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="brutal-btn px-4 py-2 rounded-xl bg-[#F3EFE4] dark:bg-slate-800 font-mono text-xs font-bold inline-flex items-center gap-2"
+          >
+            <Github className="w-3.5 h-3.5" />
+            <span>github.com/MrBengaliHacker</span>
+          </a>
+        </div>
+      </div>
+
+      <form onSubmit={handleSubmit} className="lg:col-span-7 space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <input
+            type="text"
+            required
+            value={name}
+            onChange={(e) => setName(e.target.value)}
+            placeholder="Your Name"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#E8E3D7] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+          <input
+            type="email"
+            required
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            placeholder="you@company.com"
+            className="w-full px-4 py-2.5 rounded-xl bg-[#E8E3D7] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-amber-400"
+          />
+        </div>
+
+        <textarea
+          rows="3"
+          required
+          value={message}
+          onChange={(e) => setMessage(e.target.value)}
+          placeholder="Tell me about your team, role, or project..."
+          className="w-full px-4 py-2.5 rounded-xl bg-[#E8E3D7] dark:bg-slate-800 border-2 border-slate-900 dark:border-slate-200 font-medium text-sm focus:outline-none focus:ring-2 focus:ring-amber-400 resize-none"
+        />
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            className="brutal-btn px-6 py-2.5 rounded-xl bg-emerald-300 text-slate-950 font-bold text-sm inline-flex items-center gap-2"
+          >
+            <span>Send Message</span>
+            <Send className="w-4 h-4" />
+          </button>
+        </div>
+      </form>
+    </section>
+  );
+}

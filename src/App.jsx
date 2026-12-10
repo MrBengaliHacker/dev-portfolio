@@ -5,6 +5,9 @@ import WorkSection from './components/WorkSection';
 import SkillMarquee from './components/SkillMarquee';
 import StackSection from './components/StackSection';
 import RhythmSection from './components/RhythmSection';
+import WakaTimeSection from './components/WakaTimeSection';
+import ContactSection from './components/ContactSection';
+import Footer from './components/Footer';
 
 export default function App() {
   const [toast, setToast] = useState('');
@@ -32,13 +35,17 @@ export default function App() {
 
       <Navbar onNotify={triggerToast} />
 
-      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-20 space-y-24">
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 space-y-24">
         <Hero />
         <WorkSection />
         <SkillMarquee />
         <StackSection />
         <RhythmSection />
+        <WakaTimeSection />
+        <ContactSection onNotify={triggerToast} />
       </main>
+
+      <Footer />
     </div>
   );
 }
