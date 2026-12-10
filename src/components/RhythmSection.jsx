@@ -20,7 +20,8 @@ const CARDS = [
     title: '100+ Day LeetCode Streak',
     desc: 'Earned both the 100-Day and 50-Day consistency badges with 90+ documented C++17 solutions across Arrays, Strings, Linked Lists, and Binary Search.',
     leftMeta: 'C++17 & STL',
-    rightMeta: '90+ Indexed',
+    rightMeta: '90+ Solutions ↗',
+    rightHref: 'https://github.com/MrBengaliHacker',
     rightColor: 'text-amber-700 dark:text-amber-300',
   },
   {

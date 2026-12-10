@@ -2,7 +2,7 @@ import { Terminal, ArrowDownRight, Send } from 'lucide-react';
 import ThreeBadge from './ThreeBadge';
 import GitHubIcon from './GitHubIcon';
 
-const QUICK_PILLS = ['Node.js', 'PostgreSQL', 'React', 'C++17', 'Linux'];
+const QUICK_PILLS = ['TypeScript', 'Node.js', 'PostgreSQL', 'React', 'C++17', 'Linux'];
 
 export default function Hero() {
   return (
@@ -22,7 +22,7 @@ export default function Hero() {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 max-w-xl leading-relaxed">
-          Hi, I’m <strong className="font-bold text-slate-950 dark:text-white">Ritam Mondal</strong> — a 3rd-year Computer Science undergrad crafting production REST architectures, full-stack MERN/PostgreSQL platforms, and algorithmic C++ tooling on Linux.
+          Hi, I’m <strong className="font-bold text-slate-950 dark:text-white">Ritam Mondal</strong> — a 3rd-year Computer Science undergrad crafting production REST architectures, TypeScript &amp; PostgreSQL platforms, and algorithmic C++ tooling on Linux.
         </p>
 
         <div className="flex flex-wrap items-center gap-3.5 pt-1">
@@ -66,7 +66,7 @@ export default function Hero() {
             </div>
             <div>
               <h2 className="font-display font-extrabold text-lg leading-tight">Ritam Mondal</h2>
-              <p className="font-mono text-xs text-slate-600 dark:text-slate-400">B.Tech CSE · Systems &amp; Web</p>
+              <p className="font-mono text-xs text-slate-600 dark:text-slate-400">B.Tech CSE · 3rd Year</p>
             </div>
           </div>
 

@@ -3,9 +3,10 @@ import { ArrowUpRight } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import ThreeBadge from './ThreeBadge';
 import ProjectModal from './ProjectModal';
+import GitHubIcon from './GitHubIcon';
 
 export default function WorkSection() {
-  const [selected, setSelected] = useState(null);
+  const [selectedProject, setSelectedProject] = useState(null);
 
   return (
     <section id="work" className="space-y-8">
@@ -29,51 +30,49 @@ export default function WorkSection() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {PROJECTS.map((project) => (
+        {PROJECTS.map((proj) => (
           <article
-            key={project.id}
-            onClick={() => setSelected(project)}
+            key={proj.id}
+            onClick={() => setSelectedProject(proj)}
             className="group cursor-pointer brutal-card brutal-card-hover rounded-2xl overflow-hidden flex flex-col justify-between"
           >
             <div className="relative h-52 border-b-2 border-slate-900 dark:border-slate-200 bg-[#E2DDD0] dark:bg-slate-800 p-5 flex flex-col justify-between overflow-hidden">
               <div className="relative z-10 flex items-center justify-between">
                 <span
-                  className={`px-2.5 py-0.5 rounded-md ${project.badgeBg} text-slate-950 border border-slate-900 font-mono text-[11px] font-bold`}
+                  className={`px-2.5 py-0.5 rounded-md ${proj.badgeBg} text-slate-950 border border-slate-900 font-mono text-[11px] font-bold`}
                 >
-                  {project.badge}
+                  {proj.badge}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-md bg-[#F3EFE4] dark:bg-slate-900 border border-slate-900 dark:border-slate-200 font-mono text-[11px] font-bold">
-                  {project.meta}
+                  {proj.metric}
                 </span>
               </div>
 
               <div className="relative z-10 my-auto flex items-center justify-center gap-2 font-mono text-xs font-bold transition-transform duration-300 group-hover:scale-105">
                 <span className="px-3 py-1.5 rounded-lg bg-[#F3EFE4] dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-200">
-                  {project.nodes[0]}
+                  {proj.flow[0]}
                 </span>
                 <span>→</span>
-                <span
-                  className={`px-3 py-1.5 rounded-lg ${project.nodeHighlightBg} text-slate-950 border-2 border-slate-900`}
-                >
-                  {project.nodes[1]}
+                <span className={`px-3 py-1.5 rounded-lg ${proj.flowAccent} text-slate-950 border-2 border-slate-900`}>
+                  {proj.flow[1]}
                 </span>
                 <span>→</span>
                 <span className="px-3 py-1.5 rounded-lg bg-[#F3EFE4] dark:bg-slate-900 border-2 border-slate-900 dark:border-slate-200">
-                  {project.nodes[2]}
+                  {proj.flow[2]}
                 </span>
               </div>
 
               <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none">
                 <svg viewBox="0 0 600 240" preserveAspectRatio="none" className="w-full h-full">
-                  <rect width="600" height="240" fill={project.waves.rect} fillOpacity="0.45" />
+                  <rect width="600" height="240" fill={proj.waveBg} fillOpacity="0.45" />
                   <path
                     d="M-20,170 C140,80 340,220 620,110 L620,250 L-20,250 Z"
-                    fill={project.waves.path1}
+                    fill={proj.waveBack}
                     fillOpacity="0.55"
                   />
                   <path
                     d="M-20,210 C200,140 420,240 620,165 L620,250 L-20,250 Z"
-                    fill={project.waves.path2}
+                    fill={proj.waveFront}
                     fillOpacity="0.65"
                   />
                 </svg>
@@ -82,28 +81,41 @@ export default function WorkSection() {
 
             <div className="p-6 space-y-4">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="font-display font-bold text-2xl">{project.title}</h3>
+                <h3 className="font-display font-bold text-2xl">{proj.title}</h3>
                 <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </div>
-              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                {project.summary}
-              </p>
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {project.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2.5 py-0.5 rounded-md bg-[#E2DDD0] dark:bg-slate-800 border border-slate-900/30 dark:border-white/20 font-mono text-[11px] font-semibold"
-                  >
-                    {tech}
-                  </span>
-                ))}
+
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed">{proj.summary}</p>
+
+              <div className="flex items-center justify-between gap-2 pt-1">
+                <div className="flex flex-wrap gap-1.5">
+                  {proj.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-0.5 rounded-md bg-[#E2DDD0] dark:bg-slate-800 border border-slate-900/30 dark:border-white/20 font-mono text-[11px] font-semibold"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <a
+                  href={proj.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  className="font-mono text-xs font-bold inline-flex items-center gap-1 underline underline-offset-2 text-emerald-700 dark:text-emerald-300 shrink-0"
+                >
+                  <GitHubIcon className="w-3.5 h-3.5" />
+                  <span>Code ↗</span>
+                </a>
               </div>
             </div>
           </article>
         ))}
       </div>
 
-      <ProjectModal project={selected} onClose={() => setSelected(null)} />
+      <ProjectModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </section>
   );
 }
