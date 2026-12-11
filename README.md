@@ -6,7 +6,7 @@
     A Neo-brutalist, component-grid developer portfolio showcasing backend APIs, full-stack web applications, open-source contributions, and live WakaTime telemetry.
   </p>
 
-  <img src="./public/banner.jpg" alt="Ritam Mondal — Neo-Brutalist Developer Portfolio Banner" width="100%" />
+  <img src="./public/banner.png" alt="Ritam Mondal — Neo-Brutalist Developer Portfolio Banner" width="100%" />
 
   <br />
   <br />
