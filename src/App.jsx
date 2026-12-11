@@ -2,7 +2,6 @@ import { useState } from 'react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import WorkSection from './components/WorkSection';
-import SkillMarquee from './components/SkillMarquee';
 import StackSection from './components/StackSection';
 import RhythmSection from './components/RhythmSection';
 import WakaTimeSection from './components/WakaTimeSection';
@@ -38,7 +37,6 @@ export default function App() {
       <main className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 sm:pt-16 pb-16 space-y-32">
         <Hero />
         <WorkSection />
-        <SkillMarquee />
         <StackSection />
         <RhythmSection />
         <WakaTimeSection />
